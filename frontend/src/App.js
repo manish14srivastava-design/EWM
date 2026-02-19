@@ -62,6 +62,7 @@ function App() {
   return (
     <div className="App">
       <div className="noise-texture" />
+      <InstallPrompt />
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={
