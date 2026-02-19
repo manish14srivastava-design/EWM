@@ -579,24 +579,43 @@ async def broadcast_notification(req: NotificationRequest, user = Depends(get_ad
     
     await db.notifications.insert_one(notification_doc)
     
-    users = await db.users.find({"isAdmin": False}, {"_id": 0, "uid": 1}).to_list(None)
-    user_ids = [u['uid'] for u in users]
+    # Fetch users in batches of 100 for better performance
+    batch_size = 100
+    skip = 0
+    total_notified = 0
     
-    for uid in user_ids:
-        user_notification = {
-            "id": str(uuid.uuid4()),
-            "userId": uid,
-            "notificationId": notification_doc['id'],
-            "title": req.title,
-            "message": req.message,
-            "read": False,
-            "createdAt": datetime.now(timezone.utc).isoformat()
-        }
-        await db.user_notifications.insert_one(user_notification)
+    while True:
+        users = await db.users.find(
+            {"isAdmin": False}, 
+            {"_id": 0, "uid": 1}
+        ).skip(skip).limit(batch_size).to_list(batch_size)
+        
+        if not users:
+            break
+        
+        # Prepare batch insert
+        user_notifications = []
+        for u in users:
+            user_notifications.append({
+                "id": str(uuid.uuid4()),
+                "userId": u['uid'],
+                "notificationId": notification_doc['id'],
+                "title": req.title,
+                "message": req.message,
+                "read": False,
+                "createdAt": datetime.now(timezone.utc).isoformat()
+            })
+        
+        # Batch insert for better performance
+        if user_notifications:
+            await db.user_notifications.insert_many(user_notifications)
+            total_notified += len(user_notifications)
+        
+        skip += batch_size
     
     return {
         "message": "Notification broadcasted successfully",
-        "usersNotified": len(user_ids)
+        "usersNotified": total_notified
     }
 
 @api_router.get("/user/notifications")
