@@ -14,6 +14,7 @@ import AdminPayments from "@/pages/admin/AdminPayments";
 import AdminNotifications from "@/pages/admin/AdminNotifications";
 import BottomNav from "@/components/BottomNav";
 import AdminNav from "@/components/AdminNav";
+import InstallPrompt from "@/components/InstallPrompt";
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
