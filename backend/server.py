@@ -306,6 +306,7 @@ async def get_reports(
     work_type: Optional[str] = None,
     start_date: Optional[str] = None,
     end_date: Optional[str] = None,
+    limit: int = 1000,
     user = Depends(get_current_user)
 ):
     query = {"userId": user['uid']}
@@ -327,7 +328,7 @@ async def get_reports(
             query['date'] = {}
         query['date']['$lte'] = end_date
     
-    earnings = await db.earnings.find(query, {"_id": 0}).to_list(None)
+    earnings = await db.earnings.find(query, {"_id": 0}).limit(limit).to_list(limit)
     
     total_earnings = sum(e['amount'] for e in earnings)
     total_paid = sum(e['amount'] for e in earnings if e['status'] == 'paid')
