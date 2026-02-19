@@ -51,7 +51,11 @@ export default function Profile() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [navigate]);
+
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
 
   const handlePhotoUpload = async (e) => {
     const file = e.target.files[0];
