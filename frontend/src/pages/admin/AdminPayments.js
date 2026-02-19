@@ -283,13 +283,52 @@ export default function AdminPayments() {
                         </div>
                       </div>
                     </div>
-                    <div className="text-right">
-                      <div className="text-lg font-secondary font-bold text-white">₹{earning.amount}</div>
-                      <div className={`text-xs ${
-                        earning.status === 'paid' ? 'text-green-500' : 'text-orange-500'
-                      }`}>
-                        {earning.status === 'paid' ? 'Paid' : 'Pending'}
-                      </div>
+                    <div className="flex items-center gap-3">
+                      {editingId === earning.id ? (
+                        <div className="flex items-center gap-2">
+                          <Input
+                            type="number"
+                            value={editAmount}
+                            onChange={(e) => setEditAmount(e.target.value)}
+                            className="w-24 h-9 rounded-lg bg-black/20 border border-white/10 text-white"
+                            data-testid={`edit-amount-input-${idx}`}
+                          />
+                          <button
+                            onClick={() => handleSaveEdit(earning.id)}
+                            data-testid={`save-edit-btn-${idx}`}
+                            className="p-2 rounded-lg bg-green-500/20 text-green-500 hover:bg-green-500/30 transition-colors"
+                          >
+                            <Save className="w-4 h-4" />
+                          </button>
+                          <button
+                            onClick={handleCancelEdit}
+                            data-testid={`cancel-edit-btn-${idx}`}
+                            className="p-2 rounded-lg bg-red-500/20 text-red-500 hover:bg-red-500/30 transition-colors"
+                          >
+                            <X className="w-4 h-4" />
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="flex items-center gap-2">
+                          <div className="text-right">
+                            <div className="text-lg font-secondary font-bold text-white">₹{earning.amount}</div>
+                            <div className={`text-xs ${
+                              earning.status === 'paid' ? 'text-green-500' : 'text-orange-500'
+                            }`}>
+                              {earning.status === 'paid' ? 'Paid' : 'Pending'}
+                            </div>
+                          </div>
+                          {earning.status === 'pending' && (
+                            <button
+                              onClick={() => handleStartEdit(earning)}
+                              data-testid={`edit-earning-btn-${idx}`}
+                              className="p-2 rounded-lg hover:bg-amber-500/10 text-amber-500 transition-colors"
+                            >
+                              <Edit2 className="w-4 h-4" />
+                            </button>
+                          )}
+                        </div>
+                      )}
                     </div>
                   </div>
                 ))}
