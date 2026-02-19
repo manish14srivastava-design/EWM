@@ -353,25 +353,50 @@ async def get_payment_history(user = Depends(get_current_user)):
 async def admin_dashboard(user = Depends(get_admin_user)):
     total_users = await db.users.count_documents({"isAdmin": False})
     
-    all_earnings = await db.earnings.find({}, {"_id": 0}).to_list(None)
+    # Use aggregation pipeline for better performance
+    pipeline = [
+        {"$group": {
+            "_id": None,
+            "totalEarnings": {"$sum": "$amount"},
+            "totalPending": {
+                "$sum": {
+                    "$cond": [{"$eq": ["$status", "pending"]}, "$amount", 0]
+                }
+            },
+            "totalPaid": {
+                "$sum": {
+                    "$cond": [{"$eq": ["$status", "paid"]}, "$amount", 0]
+                }
+            }
+        }}
+    ]
     
-    total_earnings_added = sum(e['amount'] for e in all_earnings)
-    total_pending = sum(e['amount'] for e in all_earnings if e['status'] == 'pending')
-    total_paid = sum(e['amount'] for e in all_earnings if e['status'] == 'paid')
+    result = await db.earnings.aggregate(pipeline).to_list(1)
     
+    if result:
+        total_earnings_added = result[0].get('totalEarnings', 0)
+        total_pending = result[0].get('totalPending', 0)
+        total_paid = result[0].get('totalPaid', 0)
+    else:
+        total_earnings_added = 0
+        total_pending = 0
+        total_paid = 0
+    
+    # Calculate today's payable using aggregation
     today_start = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
+    today_pipeline = [
+        {"$match": {
+            "status": "pending",
+            "date": {"$gte": today_start.isoformat()}
+        }},
+        {"$group": {
+            "_id": None,
+            "todayPayable": {"$sum": "$amount"}
+        }}
+    ]
     
-    today_payable = 0
-    for e in all_earnings:
-        if e['status'] == 'pending':
-            try:
-                e_date = datetime.fromisoformat(e['date'])
-                if e_date.tzinfo is None:
-                    e_date = e_date.replace(tzinfo=timezone.utc)
-                if e_date >= today_start:
-                    today_payable += e['amount']
-            except:
-                pass
+    today_result = await db.earnings.aggregate(today_pipeline).to_list(1)
+    today_payable = today_result[0]['todayPayable'] if today_result else 0
     
     return AdminDashboardResponse(
         totalUsers=total_users,
