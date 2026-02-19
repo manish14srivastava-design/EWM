@@ -114,7 +114,7 @@ export default function Reports() {
               <SelectTrigger data-testid="work-type-select" className="h-12 rounded-xl bg-black/20 border border-white/10 text-white">
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent className="bg-card border-white/10">
+              <SelectContent>
                 <SelectItem value="all">All Work Types</SelectItem>
                 <SelectItem value="gmail">Gmail Work</SelectItem>
                 <SelectItem value="post">Post Work</SelectItem>
