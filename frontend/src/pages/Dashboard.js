@@ -59,8 +59,16 @@ export default function Dashboard() {
     <div className="min-h-screen bg-background pb-20" data-testid="user-dashboard">
       <Toaster position="top-center" />
       
+      {/* Branding Header */}
+      <div className="text-center py-6 px-4">
+        <h1 className="text-2xl font-secondary font-bold text-white uppercase tracking-wide mb-1">
+          EWM – Earn With Manish
+        </h1>
+        <p className="text-sm text-amber-500 font-medium">Zero Investment Work</p>
+      </div>
+
       {/* Profile Header */}
-      <div className="flex flex-col items-center justify-center py-8 relative">
+      <div className="flex flex-col items-center justify-center py-6 relative">
         <div className="w-24 h-24 rounded-full border-4 border-amber-500/20 shadow-[0_0_30px_rgba(234,179,8,0.2)] mb-4 overflow-hidden bg-secondary">
           {user?.photoUrl ? (
             <img 
@@ -81,9 +89,9 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* Income Summary Cards */}
+      {/* Income Summary Cards - SINGLE COLUMN */}
       <div className="px-4">
-        <div className="grid grid-cols-2 gap-4 max-w-md mx-auto md:max-w-3xl md:grid-cols-4">
+        <div className="flex flex-col gap-4 max-w-md mx-auto">
           {stats.map((stat, idx) => {
             const Icon = stat.icon;
             return (
@@ -93,12 +101,16 @@ export default function Dashboard() {
                 data-testid={`stat-card-${stat.label.toLowerCase().replace(/\s+/g, '-')}`}
               >
                 <div className="absolute -top-10 -right-10 w-32 h-32 bg-amber-500/5 rounded-full blur-2xl" />
-                <Icon className={`w-5 h-5 ${stat.color} mb-3`} />
-                <div className="text-xs uppercase tracking-widest text-muted-foreground font-primary mb-2">
-                  {stat.label}
-                </div>
-                <div className="text-2xl font-secondary font-bold text-white tabular-nums" data-testid={`stat-value-${stat.label.toLowerCase().replace(/\s+/g, '-')}`}>
-                  ₹<CountUp end={stat.value} duration={1.5} separator="," />
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="text-xs uppercase tracking-widest text-muted-foreground font-primary mb-2">
+                      {stat.label}
+                    </div>
+                    <div className="text-3xl font-secondary font-bold text-white tabular-nums" data-testid={`stat-value-${stat.label.toLowerCase().replace(/\s+/g, '-')}`}>
+                      ₹<CountUp end={stat.value} duration={1.5} separator="," />
+                    </div>
+                  </div>
+                  <Icon className={`w-10 h-10 ${stat.color}`} />
                 </div>
               </div>
             );
@@ -107,7 +119,7 @@ export default function Dashboard() {
       </div>
 
       {/* Quick Actions */}
-      <div className="px-4 mt-8 max-w-md mx-auto md:max-w-3xl">
+      <div className="px-4 mt-8 max-w-md mx-auto">
         <h3 className="text-lg font-secondary font-bold text-white mb-4 uppercase tracking-wide">Quick Access</h3>
         <div className="grid grid-cols-2 gap-4">
           <button
