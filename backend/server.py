@@ -241,8 +241,22 @@ async def get_dashboard(user = Depends(get_current_user)):
     earnings = await db.earnings.find({"userId": user['uid']}).to_list(None)
     
     lifetime_earning = sum(e['amount'] for e in earnings)
-    today_income = sum(e['amount'] for e in earnings if datetime.fromisoformat(e['date']) >= today_start)
-    yesterday_income = sum(e['amount'] for e in earnings if yesterday_start <= datetime.fromisoformat(e['date']) < today_start)
+    
+    today_income = 0
+    yesterday_income = 0
+    for e in earnings:
+        try:
+            e_date = datetime.fromisoformat(e['date'])
+            if e_date.tzinfo is None:
+                e_date = e_date.replace(tzinfo=timezone.utc)
+            
+            if e_date >= today_start:
+                today_income += e['amount']
+            elif yesterday_start <= e_date < today_start:
+                yesterday_income += e['amount']
+        except:
+            pass
+    
     pending_income = sum(e['amount'] for e in earnings if e['status'] == 'pending')
     
     return DashboardResponse(
