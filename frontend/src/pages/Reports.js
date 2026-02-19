@@ -76,7 +76,7 @@ export default function Reports() {
               <SelectTrigger data-testid="filter-type-select" className="h-12 rounded-xl bg-black/20 border border-white/10 text-white">
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent className="bg-card border-white/10">
+              <SelectContent>
                 <SelectItem value="all">All Time</SelectItem>
                 <SelectItem value="daily">Today</SelectItem>
                 <SelectItem value="monthly">This Month</SelectItem>
