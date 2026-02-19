@@ -114,6 +114,39 @@ export default function AdminPayments() {
     window.location.href = upiUrl;
   };
 
+  const handleStartEdit = (earning) => {
+    setEditingId(earning.id);
+    setEditAmount(earning.amount.toString());
+  };
+
+  const handleCancelEdit = () => {
+    setEditingId(null);
+    setEditAmount("");
+  };
+
+  const handleSaveEdit = async (earningId) => {
+    if (!editAmount || parseFloat(editAmount) <= 0) {
+      toast.error("Please enter a valid amount");
+      return;
+    }
+
+    try {
+      const token = localStorage.getItem('token');
+      await axios.put(`${API}/admin/earning/${earningId}`, {
+        amount: parseFloat(editAmount)
+      }, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+
+      toast.success("Earning updated successfully!");
+      setEditingId(null);
+      setEditAmount("");
+      fetchUserEarnings();
+    } catch (error) {
+      toast.error(error.response?.data?.detail || "Failed to update earning");
+    }
+  };
+
   const totalPayable = earnings.filter(e => selectedEarnings.includes(e.id)).reduce((sum, e) => sum + e.amount, 0);
   const pendingEarnings = earnings.filter(e => e.status === 'pending');
 
