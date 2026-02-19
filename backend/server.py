@@ -407,11 +407,12 @@ async def admin_dashboard(user = Depends(get_admin_user)):
     )
 
 @api_router.get("/admin/users")
-async def get_all_users(user = Depends(get_admin_user)):
+async def get_all_users(skip: int = 0, limit: int = 100, user = Depends(get_admin_user)):
+    # Add pagination support with default limit of 100
     users = await db.users.find(
         {"isAdmin": False},
         {"_id": 0, "passwordHash": 0}
-    ).to_list(None)
+    ).skip(skip).limit(limit).to_list(limit)
     return [UserResponse(**u) for u in users]
 
 @api_router.post("/admin/earnings")
