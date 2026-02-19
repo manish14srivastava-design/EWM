@@ -1,22 +1,30 @@
 {
   "short_name": "EWM",
   "name": "Earn With Manish",
-  "description": "Track your earnings and manage payments",
+  "description": "Track your earnings and manage payments - Zero Investment Work",
   "icons": [
     {
       "src": "https://customer-assets.emergentagent.com/job_ewm-platform/artifacts/jb1jfopu_IMG_20260219_152732_565.jpg",
       "type": "image/jpeg",
-      "sizes": "512x512"
+      "sizes": "512x512",
+      "purpose": "any maskable"
     },
     {
       "src": "https://customer-assets.emergentagent.com/job_ewm-platform/artifacts/jb1jfopu_IMG_20260219_152732_565.jpg",
       "type": "image/jpeg",
-      "sizes": "192x192"
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "https://customer-assets.emergentagent.com/job_ewm-platform/artifacts/jb1jfopu_IMG_20260219_152732_565.jpg",
+      "type": "image/jpeg",
+      "sizes": "144x144",
+      "purpose": "any"
     }
   ],
   "start_url": "/",
   "display": "standalone",
   "theme_color": "#d97706",
-  "background_color": "#020617",
+  "background_color": "#1a1a1a",
   "orientation": "portrait"
 }
