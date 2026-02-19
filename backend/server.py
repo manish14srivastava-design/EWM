@@ -335,10 +335,18 @@ async def admin_dashboard(user = Depends(get_admin_user)):
     total_paid = sum(e['amount'] for e in all_earnings if e['status'] == 'paid')
     
     today_start = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
-    today_payable = sum(
-        e['amount'] for e in all_earnings 
-        if e['status'] == 'pending' and datetime.fromisoformat(e['date']) >= today_start
-    )
+    
+    today_payable = 0
+    for e in all_earnings:
+        if e['status'] == 'pending':
+            try:
+                e_date = datetime.fromisoformat(e['date'])
+                if e_date.tzinfo is None:
+                    e_date = e_date.replace(tzinfo=timezone.utc)
+                if e_date >= today_start:
+                    today_payable += e['amount']
+            except:
+                pass
     
     return AdminDashboardResponse(
         totalUsers=total_users,
