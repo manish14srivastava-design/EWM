@@ -342,11 +342,11 @@ async def get_reports(
     }
 
 @api_router.get("/user/payment-history")
-async def get_payment_history(user = Depends(get_current_user)):
+async def get_payment_history(skip: int = 0, limit: int = 100, user = Depends(get_current_user)):
     earnings = await db.earnings.find(
         {"userId": user['uid'], "status": "paid"},
         {"_id": 0}
-    ).sort("createdAt", -1).to_list(None)
+    ).sort("createdAt", -1).skip(skip).limit(limit).to_list(limit)
     
     return [EarningResponse(**e) for e in earnings]
 
