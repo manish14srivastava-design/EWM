@@ -52,7 +52,17 @@ export default function AdminPayments() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [selectedUserId, navigate]);
+
+  useEffect(() => {
+    fetchUsers();
+  }, [fetchUsers]);
+
+  useEffect(() => {
+    if (selectedUserId) {
+      fetchUserEarnings();
+    }
+  }, [selectedUserId, fetchUserEarnings]);
 
   const handleToggleEarning = (earningId) => {
     setSelectedEarnings(prev => 
