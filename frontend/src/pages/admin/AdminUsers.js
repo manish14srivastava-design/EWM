@@ -27,7 +27,11 @@ export default function AdminUsers() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [navigate]);
+
+  useEffect(() => {
+    fetchUsers();
+  }, [fetchUsers]);
 
   const handleViewDetails = (userId) => {
     navigate(`/admin/payments?userId=${userId}`);
