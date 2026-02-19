@@ -148,10 +148,10 @@ async def generate_unique_uid() -> str:
     # Check if UID already exists (in case of deletions)
     existing = await db.users.find_one({"uid": uid})
     if existing:
-        # If exists, find the highest number and increment
-        all_users = await db.users.find({}, {"uid": 1, "_id": 0}).to_list(None)
+        # If exists, find the highest number by querying only UIDs
+        all_uids = await db.users.find({}, {"uid": 1, "_id": 0}).limit(1000).to_list(1000)
         existing_numbers = []
-        for user in all_users:
+        for user in all_uids:
             try:
                 # Extract number from EWMxx format
                 num = int(user['uid'].replace('EWM', ''))
