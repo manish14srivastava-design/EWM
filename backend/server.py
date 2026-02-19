@@ -453,6 +453,8 @@ async def get_all_earnings(
     work_type: Optional[str] = None,
     status: Optional[str] = None,
     userId: Optional[str] = None,
+    skip: int = 0,
+    limit: int = 100,
     user = Depends(get_admin_user)
 ):
     query = {}
@@ -463,7 +465,7 @@ async def get_all_earnings(
     if userId:
         query['userId'] = userId
     
-    earnings = await db.earnings.find(query, {"_id": 0}).sort("createdAt", -1).to_list(None)
+    earnings = await db.earnings.find(query, {"_id": 0}).sort("createdAt", -1).skip(skip).limit(limit).to_list(limit)
     return [EarningResponse(**e) for e in earnings]
 
 @api_router.get("/admin/user/{userId}/earnings")
