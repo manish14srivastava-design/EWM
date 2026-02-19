@@ -138,11 +138,35 @@ async def get_admin_user(credentials: HTTPAuthorizationCredentials = Depends(sec
     return user
 
 async def generate_unique_uid() -> str:
-    while True:
-        uid = f"EWM{str(uuid.uuid4().int)[:5]}"
-        existing = await db.users.find_one({"uid": uid})
-        if not existing:
-            return uid
+    # Get the count of all users to generate sequential UID
+    user_count = await db.users.count_documents({})
+    next_number = user_count + 1
+    
+    # Format with leading zeros (EWM01, EWM02, etc.)
+    uid = f"EWM{str(next_number).zfill(2)}"
+    
+    # Check if UID already exists (in case of deletions)
+    existing = await db.users.find_one({"uid": uid})
+    if existing:
+        # If exists, find the highest number and increment
+        all_users = await db.users.find({}, {"uid": 1, "_id": 0}).to_list(None)
+        existing_numbers = []
+        for user in all_users:
+            try:
+                # Extract number from EWMxx format
+                num = int(user['uid'].replace('EWM', ''))
+                existing_numbers.append(num)
+            except:
+                pass
+        
+        if existing_numbers:
+            next_number = max(existing_numbers) + 1
+        else:
+            next_number = 1
+        
+        uid = f"EWM{str(next_number).zfill(2)}"
+    
+    return uid
 
 @api_router.post("/auth/register")
 async def register(req: RegisterRequest):
