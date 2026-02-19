@@ -100,8 +100,12 @@ export default function Profile({ setAuth, setIsAdmin }) {
 
   const handleLogout = () => {
     localStorage.clear();
-    navigate('/login');
+    setAuth(false);
+    setIsAdmin(false);
     toast.success("Logged out successfully");
+    setTimeout(() => {
+      navigate('/login', { replace: true });
+    }, 100);
   };
 
   if (loading) {
