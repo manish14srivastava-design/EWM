@@ -74,16 +74,16 @@ function App() {
           
           {/* User Routes */}
           <Route path="/dashboard" element={
-            isAuthenticated && !isAdmin ? <><Dashboard /><BottomNav /></> : <Navigate to="/login" />
+            isAuthenticated && !isAdmin ? <><Dashboard setAuth={setIsAuthenticated} setIsAdmin={setIsAdmin} /><BottomNav /></> : <Navigate to="/login" />
           } />
           <Route path="/earnings" element={
-            isAuthenticated && !isAdmin ? <><Earnings /><BottomNav /></> : <Navigate to="/login" />
+            isAuthenticated && !isAdmin ? <><Earnings setAuth={setIsAuthenticated} setIsAdmin={setIsAdmin} /><BottomNav /></> : <Navigate to="/login" />
           } />
           <Route path="/reports" element={
-            isAuthenticated && !isAdmin ? <><Reports /><BottomNav /></> : <Navigate to="/login" />
+            isAuthenticated && !isAdmin ? <><Reports setAuth={setIsAuthenticated} setIsAdmin={setIsAdmin} /><BottomNav /></> : <Navigate to="/login" />
           } />
           <Route path="/profile" element={
-            isAuthenticated && !isAdmin ? <><Profile /><BottomNav /></> : <Navigate to="/login" />
+            isAuthenticated && !isAdmin ? <><Profile setAuth={setIsAuthenticated} setIsAdmin={setIsAdmin} /><BottomNav /></> : <Navigate to="/login" />
           } />
           
           {/* Admin Routes */}
