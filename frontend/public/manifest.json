@@ -4,14 +4,14 @@
   "description": "Track your earnings and manage payments",
   "icons": [
     {
-      "src": "https://images.unsplash.com/photo-1614028674026-a65e31bfd27c?q=80&w=192&h=192&auto=format&fit=crop",
-      "type": "image/png",
-      "sizes": "192x192"
+      "src": "https://customer-assets.emergentagent.com/job_ewm-platform/artifacts/jb1jfopu_IMG_20260219_152732_565.jpg",
+      "type": "image/jpeg",
+      "sizes": "512x512"
     },
     {
-      "src": "https://images.unsplash.com/photo-1614028674026-a65e31bfd27c?q=80&w=512&h=512&auto=format&fit=crop",
-      "type": "image/png",
-      "sizes": "512x512"
+      "src": "https://customer-assets.emergentagent.com/job_ewm-platform/artifacts/jb1jfopu_IMG_20260219_152732_565.jpg",
+      "type": "image/jpeg",
+      "sizes": "192x192"
     }
   ],
   "start_url": "/",
