@@ -4,6 +4,7 @@ import axios from "axios";
 import CountUp from "react-countup";
 import { Wallet, TrendingUp, Calendar, Clock } from "lucide-react";
 import { Toaster } from "@/components/ui/sonner";
+import EWMLogo from "@/components/EWMLogo";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
