@@ -262,7 +262,8 @@ async def get_dashboard(user = Depends(get_current_user)):
     today_start = now.replace(hour=0, minute=0, second=0, microsecond=0)
     yesterday_start = today_start - timedelta(days=1)
     
-    earnings = await db.earnings.find({"userId": user['uid']}).to_list(None)
+    # Limit earnings query to last 1000 records for performance
+    earnings = await db.earnings.find({"userId": user['uid']}).limit(1000).to_list(1000)
     
     lifetime_earning = sum(e['amount'] for e in earnings)
     
