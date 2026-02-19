@@ -15,6 +15,7 @@ import AdminNotifications from "@/pages/admin/AdminNotifications";
 import BottomNav from "@/components/BottomNav";
 import AdminNav from "@/components/AdminNav";
 import InstallPrompt from "@/components/InstallPrompt";
+import NotificationPermission from "@/components/NotificationPermission";
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
