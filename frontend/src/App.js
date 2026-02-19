@@ -11,6 +11,7 @@ import AdminDashboard from "@/pages/admin/AdminDashboard";
 import AdminUsers from "@/pages/admin/AdminUsers";
 import AdminAddEarning from "@/pages/admin/AdminAddEarning";
 import AdminPayments from "@/pages/admin/AdminPayments";
+import AdminNotifications from "@/pages/admin/AdminNotifications";
 import BottomNav from "@/components/BottomNav";
 import AdminNav from "@/components/AdminNav";
 
