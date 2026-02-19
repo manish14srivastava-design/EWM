@@ -1,0 +1,22 @@
+{
+  "short_name": "EWM",
+  "name": "Earn With Manish",
+  "description": "Track your earnings and manage payments",
+  "icons": [
+    {
+      "src": "https://images.unsplash.com/photo-1614028674026-a65e31bfd27c?q=80&w=192&h=192&auto=format&fit=crop",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1614028674026-a65e31bfd27c?q=80&w=512&h=512&auto=format&fit=crop",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#d97706",
+  "background_color": "#020617",
+  "orientation": "portrait"
+}
