@@ -88,19 +88,19 @@ function App() {
           
           {/* Admin Routes */}
           <Route path="/admin/dashboard" element={
-            isAuthenticated && isAdmin ? <><AdminNav /><AdminDashboard /></> : <Navigate to="/login" />
+            isAuthenticated && isAdmin ? <><AdminNav setAuth={setIsAuthenticated} setIsAdmin={setIsAdmin} /><AdminDashboard /></> : <Navigate to="/login" />
           } />
           <Route path="/admin/users" element={
-            isAuthenticated && isAdmin ? <><AdminNav /><AdminUsers /></> : <Navigate to="/login" />
+            isAuthenticated && isAdmin ? <><AdminNav setAuth={setIsAuthenticated} setIsAdmin={setIsAdmin} /><AdminUsers /></> : <Navigate to="/login" />
           } />
           <Route path="/admin/add-earning" element={
-            isAuthenticated && isAdmin ? <><AdminNav /><AdminAddEarning /></> : <Navigate to="/login" />
+            isAuthenticated && isAdmin ? <><AdminNav setAuth={setIsAuthenticated} setIsAdmin={setIsAdmin} /><AdminAddEarning /></> : <Navigate to="/login" />
           } />
           <Route path="/admin/payments" element={
-            isAuthenticated && isAdmin ? <><AdminNav /><AdminPayments /></> : <Navigate to="/login" />
+            isAuthenticated && isAdmin ? <><AdminNav setAuth={setIsAuthenticated} setIsAdmin={setIsAdmin} /><AdminPayments /></> : <Navigate to="/login" />
           } />
           <Route path="/admin/notifications" element={
-            isAuthenticated && isAdmin ? <><AdminNav /><AdminNotifications /></> : <Navigate to="/login" />
+            isAuthenticated && isAdmin ? <><AdminNav setAuth={setIsAuthenticated} setIsAdmin={setIsAdmin} /><AdminNotifications /></> : <Navigate to="/login" />
           } />
           
           <Route path="/" element={
