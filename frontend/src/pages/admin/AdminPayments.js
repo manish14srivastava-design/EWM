@@ -168,7 +168,7 @@ export default function AdminPayments() {
             <SelectTrigger data-testid="select-user-payment" className="h-12 rounded-xl bg-black/20 border border-white/10 text-white">
               <SelectValue placeholder="Choose a user" />
             </SelectTrigger>
-            <SelectContent className="bg-card border-white/10">
+            <SelectContent >
               {users.map((user) => (
                 <SelectItem key={user.uid} value={user.uid}>
                   {user.name} ({user.uid}) - Pending: ₹{user.totalPending}
