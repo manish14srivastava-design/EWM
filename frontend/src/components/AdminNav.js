@@ -2,14 +2,21 @@ import { Link, useLocation } from "react-router-dom";
 import { LayoutDashboard, Users, Plus, CreditCard, LogOut, Bell } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import EWMLogo from "@/components/EWMLogo";
+import { toast } from "sonner";
 
-export default function AdminNav() {
+export default function AdminNav({ setAuth, setIsAdmin }) {
   const location = useLocation();
   const navigate = useNavigate();
 
   const handleLogout = () => {
     localStorage.clear();
-    navigate('/login');
+    setAuth(false);
+    setIsAdmin(false);
+    toast.success("Logged out successfully");
+    setTimeout(() => {
+      navigate('/login', { replace: true });
+    }, 100);
   };
 
   const navItems = [
