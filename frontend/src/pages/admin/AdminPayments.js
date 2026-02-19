@@ -17,6 +17,8 @@ export default function AdminPayments() {
   const [userDetails, setUserDetails] = useState(null);
   const [earnings, setEarnings] = useState([]);
   const [selectedEarnings, setSelectedEarnings] = useState([]);
+  const [editingId, setEditingId] = useState(null);
+  const [editAmount, setEditAmount] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
