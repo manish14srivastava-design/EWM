@@ -469,8 +469,8 @@ async def get_all_earnings(
     return [EarningResponse(**e) for e in earnings]
 
 @api_router.get("/admin/user/{userId}/earnings")
-async def get_user_earnings(userId: str, user = Depends(get_admin_user)):
-    earnings = await db.earnings.find({"userId": userId}, {"_id": 0}).sort("createdAt", -1).to_list(None)
+async def get_user_earnings(userId: str, limit: int = 500, user = Depends(get_admin_user)):
+    earnings = await db.earnings.find({"userId": userId}, {"_id": 0}).sort("createdAt", -1).limit(limit).to_list(limit)
     
     total_payable = sum(e['amount'] for e in earnings if e['status'] == 'pending')
     
