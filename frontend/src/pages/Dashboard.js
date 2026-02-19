@@ -61,7 +61,8 @@ export default function Dashboard() {
       <Toaster position="top-center" />
       
       {/* Branding Header */}
-      <div className="text-center py-6 px-4">
+      <div className="flex flex-col items-center py-6 px-4">
+        <EWMLogo size="md" className="mb-3" />
         <h1 className="text-2xl font-secondary font-bold text-white uppercase tracking-wide mb-1">
           EWM – Earn With Manish
         </h1>
