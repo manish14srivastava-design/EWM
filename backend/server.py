@@ -86,6 +86,13 @@ class PaymentRequest(BaseModel):
     userId: str
     earningIds: List[str]
 
+class NotificationRequest(BaseModel):
+    title: str
+    message: str
+
+class UpdateEarningRequest(BaseModel):
+    amount: float
+
 class AdminDashboardResponse(BaseModel):
     totalUsers: int
     totalEarningsAdded: float
