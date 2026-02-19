@@ -54,8 +54,8 @@ export default function Register({ setAuth, setIsAdmin }) {
       <Toaster position="top-center" />
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-amber-500 to-yellow-600 mb-4 shadow-[0_0_30px_rgba(234,179,8,0.4)]">
-            <Wallet className="w-8 h-8 text-black" />
+          <div className="flex justify-center mb-4">
+            <EWMLogo size="lg" />
           </div>
           <h1 className="text-3xl font-secondary font-bold text-white tracking-wide uppercase">Earn With Manish</h1>
           <p className="text-muted-foreground mt-2">Create your account</p>
