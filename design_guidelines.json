@@ -1,0 +1,152 @@
+{
+  "identity": {
+    "name": "Earn With Manish (EWM)",
+    "theme_name": "The Royal Vault",
+    "tone": "Premium, Trustworthy, Wealth-Oriented, Professional",
+    "description": "A high-end, dark-mode financial dashboard that makes earning feel like a premium experience. Uses deep navy backgrounds, gold accents, and glassmorphism to create depth."
+  },
+  "typography": {
+    "font_family_primary": "Manrope, sans-serif",
+    "font_family_secondary": "Oswald, sans-serif",
+    "imports": [
+      "@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&family=Oswald:wght@200;300;400;500;600;700&display=swap');"
+    ],
+    "usage": {
+      "headings": "font-secondary tracking-wide uppercase",
+      "body": "font-primary tracking-normal",
+      "numbers": "font-secondary tracking-wide tabular-nums",
+      "labels": "font-primary text-xs uppercase tracking-widest text-muted-foreground"
+    }
+  },
+  "colors": {
+    "palette": {
+      "background": "#020617",
+      "card": "#0f172a",
+      "primary": "#d97706",
+      "primary_foreground": "#ffffff",
+      "secondary": "#1e293b",
+      "secondary_foreground": "#f8fafc",
+      "accent": "#eab308",
+      "accent_foreground": "#000000",
+      "muted": "#334155",
+      "muted_foreground": "#94a3b8",
+      "border": "#1e293b",
+      "input": "#1e293b",
+      "ring": "#d97706"
+    },
+    "gradients": {
+      "gold_rush": "bg-gradient-to-br from-amber-300 via-amber-500 to-yellow-600",
+      "midnight_depth": "bg-gradient-to-b from-[#020617] to-[#0f172a]",
+      "glass_surface": "bg-white/5 backdrop-blur-md border border-white/10"
+    },
+    "status": {
+      "success": "#22c55e",
+      "pending": "#f59e0b",
+      "error": "#ef4444"
+    }
+  },
+  "layout_strategies": {
+    "mobile_first": true,
+    "container_max_width": "max-w-md mx-auto md:max-w-7xl",
+    "spacing": {
+      "section_gap": "gap-6",
+      "card_padding": "p-5",
+      "screen_padding": "px-4 py-6"
+    },
+    "grid_system": {
+      "dashboard_stats": "grid grid-cols-2 gap-4",
+      "list_view": "flex flex-col gap-3",
+      "admin_dashboard": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+    }
+  },
+  "components": {
+    "cards": {
+      "base": "rounded-2xl border border-white/5 bg-card shadow-xl relative overflow-hidden",
+      "interactive": "hover:border-amber-500/30 transition-all duration-300 active:scale-[0.98]",
+      "glass": "bg-black/40 backdrop-blur-xl border border-white/10",
+      "earning_card": "relative overflow-hidden group hover:shadow-[0_0_20px_rgba(234,179,8,0.1)]"
+    },
+    "buttons": {
+      "primary": "h-12 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-600 text-black font-bold shadow-[0_4px_14px_0_rgba(234,179,8,0.39)] hover:shadow-[0_6px_20px_rgba(234,179,8,0.23)] hover:-translate-y-0.5 transition-all active:scale-95",
+      "secondary": "h-12 rounded-xl bg-secondary text-secondary-foreground border border-white/5 hover:bg-secondary/80 hover:text-white transition-all active:scale-95",
+      "outline": "h-12 rounded-xl border border-amber-500/30 text-amber-500 hover:bg-amber-500/10 active:scale-95",
+      "ghost": "h-10 px-4 rounded-lg hover:bg-white/5 text-muted-foreground hover:text-white transition-colors",
+      "action_fab": "fixed bottom-24 right-6 h-14 w-14 rounded-full bg-amber-500 shadow-lg flex items-center justify-center text-black z-50 md:hidden"
+    },
+    "inputs": {
+      "base": "h-12 rounded-xl bg-black/20 border border-white/10 focus:border-amber-500/50 focus:ring-2 focus:ring-amber-500/20 placeholder:text-muted-foreground/50 transition-all text-white",
+      "label": "text-sm font-medium text-muted-foreground mb-1.5 block"
+    },
+    "navigation": {
+      "bottom_nav": "fixed bottom-0 left-0 right-0 h-16 bg-[#020617]/90 backdrop-blur-lg border-t border-white/5 flex justify-around items-center z-50 md:hidden",
+      "desktop_sidebar": "hidden md:flex flex-col w-64 border-r border-white/5 bg-card h-screen sticky top-0"
+    },
+    "profile_header": {
+      "wrapper": "flex flex-col items-center justify-center py-8 relative",
+      "avatar": "w-24 h-24 rounded-full border-4 border-amber-500/20 shadow-[0_0_30px_rgba(234,179,8,0.2)] object-cover mb-4",
+      "name": "text-xl font-bold text-white",
+      "uid": "text-sm font-mono text-amber-500 bg-amber-500/10 px-3 py-1 rounded-full mt-2"
+    }
+  },
+  "visual_enhancers": {
+    "textures": {
+      "noise": "bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay fixed inset-0 pointer-events-none z-0",
+      "glow_top": "absolute -top-20 -left-20 w-64 h-64 bg-amber-500/20 rounded-full blur-[100px] pointer-events-none",
+      "glow_bottom": "absolute -bottom-20 -right-20 w-64 h-64 bg-blue-600/10 rounded-full blur-[100px] pointer-events-none"
+    },
+    "animations": {
+      "counter_up": "Use 'react-countup' for all earning numbers",
+      "page_transition": "animate-in fade-in slide-in-from-bottom-4 duration-500",
+      "card_entry": "animate-in zoom-in-95 fade-in duration-300 fill-mode-backwards"
+    },
+    "icons": {
+      "library": "lucide-react",
+      "style": "stroke-[1.5px] w-5 h-5"
+    }
+  },
+  "features_specific_design": {
+    "earnings_view": {
+      "filter_chips": "flex gap-2 overflow-x-auto pb-2 no-scrollbar",
+      "chip_active": "bg-amber-500 text-black font-bold rounded-full px-4 py-1.5 text-sm transition-all shadow-[0_0_10px_rgba(234,179,8,0.3)]",
+      "chip_inactive": "bg-white/5 text-muted-foreground border border-white/10 rounded-full px-4 py-1.5 text-sm hover:bg-white/10 transition-all",
+      "list_item": "flex items-center justify-between p-4 bg-card/50 border border-white/5 rounded-xl mb-3 hover:bg-card/80 transition-colors"
+    },
+    "admin_panel": {
+      "layout": "dashboard-layout",
+      "table": "w-full text-left border-collapse",
+      "th": "pb-3 text-xs font-bold text-muted-foreground uppercase tracking-wider border-b border-white/10",
+      "td": "py-4 text-sm text-white border-b border-white/5",
+      "action_btn": "p-2 rounded-lg hover:bg-white/10 text-muted-foreground hover:text-white transition-colors"
+    }
+  },
+  "media_assets": {
+    "logo_placeholder": "https://images.unsplash.com/photo-1614028674026-a65e31bfd27c?q=80&w=200&auto=format&fit=crop",
+    "background_texture": "https://images.pexels.com/photos/30766684/pexels-photo-30766684.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "gold_accent": "https://images.pexels.com/photos/30895543/pexels-photo-30895543.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+  },
+  "instructions_to_main_agent": [
+    "Install 'react-countup' for number animations.",
+    "Install 'framer-motion' for page transitions.",
+    "Use 'lucide-react' for all icons.",
+    "Update 'tailwind.config.js' with the new color palette and font families.",
+    "Ensure ALL text contrasts meet WCAG AA standards (Amber on Black is tricky, use Amber-400 or 500, not 300 for text).",
+    "Implement the 'noise' texture as a global overlay in App.js/css to give a premium feel.",
+    "Use the 'Bento' grid system for the dashboard cards.",
+    "NO OTP screens. Registration is direct.",
+    "Admin Panel must be responsive (use a drawer for sidebar on mobile).",
+    "Add 'data-testid' to all interactive elements."
+  ],
+  "universal_guidelines": {
+    "do_not": [
+      "Do NOT use default shadcn cards without customization.",
+      "Do NOT use 'Inter' font. Use 'Manrope' and 'Oswald'.",
+      "Do NOT use standard blue/white color scheme. Stick to the Dark/Gold theme.",
+      "Do NOT animate earning labels with text. Only animate the NUMBERS."
+    ],
+    "must_do": [
+      "Use 'data-testid' for testing.",
+      "Optimize images for mobile.",
+      "Ensure touch targets are at least 44px."
+    ]
+  }
+}
