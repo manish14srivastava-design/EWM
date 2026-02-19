@@ -31,8 +31,12 @@ export default function AdminNav({ setAuth, setIsAdmin }) {
     <>
       {/* Desktop Sidebar */}
       <div className="hidden md:flex flex-col w-64 border-r border-white/5 bg-card h-screen sticky top-0" data-testid="admin-sidebar">
-        <div className="p-6 border-b border-white/5">
-          <h2 className="text-xl font-secondary font-bold text-white uppercase tracking-wide">EWM Admin</h2>
+        <div className="p-6 border-b border-white/5 flex items-center gap-3">
+          <EWMLogo size="sm" />
+          <div>
+            <h2 className="text-lg font-secondary font-bold text-white uppercase tracking-wide">EWM Admin</h2>
+            <p className="text-xs text-amber-500">Dashboard</p>
+          </div>
         </div>
         <nav className="flex-1 p-4 space-y-2">
           {navItems.map((item) => {
