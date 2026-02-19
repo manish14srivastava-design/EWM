@@ -292,12 +292,12 @@ async def get_dashboard(user = Depends(get_current_user)):
     )
 
 @api_router.get("/user/earnings", response_model=List[EarningResponse])
-async def get_earnings(work_type: Optional[str] = None, user = Depends(get_current_user)):
+async def get_earnings(work_type: Optional[str] = None, skip: int = 0, limit: int = 500, user = Depends(get_current_user)):
     query = {"userId": user['uid']}
     if work_type and work_type != 'all':
         query['type'] = work_type
     
-    earnings = await db.earnings.find(query, {"_id": 0}).sort("createdAt", -1).to_list(None)
+    earnings = await db.earnings.find(query, {"_id": 0}).sort("createdAt", -1).skip(skip).limit(limit).to_list(limit)
     return [EarningResponse(**e) for e in earnings]
 
 @api_router.get("/user/reports")
