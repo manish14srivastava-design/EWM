@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { LayoutDashboard, Users, Plus, CreditCard, LogOut } from "lucide-react";
+import { LayoutDashboard, Users, Plus, CreditCard, LogOut, Bell } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
@@ -16,7 +16,8 @@ export default function AdminNav() {
     { path: "/admin/dashboard", icon: LayoutDashboard, label: "Dashboard" },
     { path: "/admin/users", icon: Users, label: "Users" },
     { path: "/admin/add-earning", icon: Plus, label: "Add Earning" },
-    { path: "/admin/payments", icon: CreditCard, label: "Payments" }
+    { path: "/admin/payments", icon: CreditCard, label: "Payments" },
+    { path: "/admin/notifications", icon: Bell, label: "Notify" }
   ];
 
   return (
