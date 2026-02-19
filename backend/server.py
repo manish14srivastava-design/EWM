@@ -441,6 +441,108 @@ async def process_payment(req: PaymentRequest, user = Depends(get_admin_user)):
         "earningsUpdated": len(earnings)
     }
 
+@api_router.delete("/admin/user/{userId}")
+async def delete_user(userId: str, user = Depends(get_admin_user)):
+    target_user = await db.users.find_one({"uid": userId})
+    if not target_user:
+        raise HTTPException(status_code=404, detail="User not found")
+    
+    if target_user.get('isAdmin', False):
+        raise HTTPException(status_code=400, detail="Cannot delete admin user")
+    
+    await db.users.delete_one({"uid": userId})
+    await db.earnings.delete_many({"userId": userId})
+    
+    return {"message": "User deleted successfully"}
+
+@api_router.put("/admin/earning/{earningId}")
+async def update_earning(earningId: str, req: UpdateEarningRequest, user = Depends(get_admin_user)):
+    earning = await db.earnings.find_one({"id": earningId})
+    if not earning:
+        raise HTTPException(status_code=404, detail="Earning not found")
+    
+    old_amount = earning['amount']
+    amount_diff = req.amount - old_amount
+    
+    await db.earnings.update_one(
+        {"id": earningId},
+        {"$set": {"amount": req.amount}}
+    )
+    
+    target_user = await db.users.find_one({"uid": earning['userId']})
+    new_total_income = target_user.get('totalIncome', 0) + amount_diff
+    
+    if earning['status'] == 'pending':
+        new_total_pending = target_user.get('totalPending', 0) + amount_diff
+        await db.users.update_one(
+            {"uid": earning['userId']},
+            {"$set": {
+                "totalIncome": new_total_income,
+                "totalPending": max(0, new_total_pending)
+            }}
+        )
+    else:
+        new_total_paid = target_user.get('totalPaid', 0) + amount_diff
+        await db.users.update_one(
+            {"uid": earning['userId']},
+            {"$set": {
+                "totalIncome": new_total_income,
+                "totalPaid": max(0, new_total_paid)
+            }}
+        )
+    
+    return {"message": "Earning updated successfully", "newAmount": req.amount}
+
+@api_router.post("/admin/broadcast-notification")
+async def broadcast_notification(req: NotificationRequest, user = Depends(get_admin_user)):
+    notification_doc = {
+        "id": str(uuid.uuid4()),
+        "title": req.title,
+        "message": req.message,
+        "sentBy": user['uid'],
+        "sentAt": datetime.now(timezone.utc).isoformat(),
+        "type": "broadcast"
+    }
+    
+    await db.notifications.insert_one(notification_doc)
+    
+    users = await db.users.find({"isAdmin": False}, {"_id": 0, "uid": 1}).to_list(None)
+    user_ids = [u['uid'] for u in users]
+    
+    for uid in user_ids:
+        user_notification = {
+            "id": str(uuid.uuid4()),
+            "userId": uid,
+            "notificationId": notification_doc['id'],
+            "title": req.title,
+            "message": req.message,
+            "read": False,
+            "createdAt": datetime.now(timezone.utc).isoformat()
+        }
+        await db.user_notifications.insert_one(user_notification)
+    
+    return {
+        "message": "Notification broadcasted successfully",
+        "usersNotified": len(user_ids)
+    }
+
+@api_router.get("/user/notifications")
+async def get_user_notifications(user = Depends(get_current_user)):
+    notifications = await db.user_notifications.find(
+        {"userId": user['uid']},
+        {"_id": 0}
+    ).sort("createdAt", -1).limit(50).to_list(50)
+    
+    return notifications
+
+@api_router.put("/user/notifications/{notificationId}/read")
+async def mark_notification_read(notificationId: str, user = Depends(get_current_user)):
+    await db.user_notifications.update_one(
+        {"id": notificationId, "userId": user['uid']},
+        {"$set": {"read": True}}
+    )
+    return {"message": "Notification marked as read"}
+
 app.include_router(api_router)
 
 app.add_middleware(
