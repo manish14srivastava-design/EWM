@@ -10,7 +10,7 @@ import { Toaster } from "@/components/ui/sonner";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
-export default function Profile() {
+export default function Profile({ setAuth, setIsAdmin }) {
   const [user, setUser] = useState(null);
   const [paymentHistory, setPaymentHistory] = useState([]);
   const [formData, setFormData] = useState({
