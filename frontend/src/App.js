@@ -83,6 +83,9 @@ function App() {
           <Route path="/admin/payments" element={
             isAuthenticated && isAdmin ? <><AdminNav /><AdminPayments /></> : <Navigate to="/login" />
           } />
+          <Route path="/admin/notifications" element={
+            isAuthenticated && isAdmin ? <><AdminNav /><AdminNotifications /></> : <Navigate to="/login" />
+          } />
           
           <Route path="/" element={
             <Navigate to={isAuthenticated ? (isAdmin ? "/admin/dashboard" : "/dashboard") : "/login"} />
