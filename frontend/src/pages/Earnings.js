@@ -36,7 +36,11 @@ export default function Earnings() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [filter, navigate]);
+
+  useEffect(() => {
+    fetchEarnings();
+  }, [fetchEarnings]);
 
   const totalAmount = earnings.reduce((sum, e) => sum + e.amount, 0);
 
