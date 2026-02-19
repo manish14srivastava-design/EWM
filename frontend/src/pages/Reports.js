@@ -47,7 +47,11 @@ export default function Reports() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [filterType, workType, startDate, endDate, navigate]);
+
+  useEffect(() => {
+    fetchReport();
+  }, [fetchReport]);
 
   const handleCustomFilter = () => {
     fetchReport();
