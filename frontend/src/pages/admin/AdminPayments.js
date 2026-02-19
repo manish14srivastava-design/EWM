@@ -33,9 +33,9 @@ export default function AdminPayments() {
         navigate('/login');
       }
     }
-  };
+  }, [navigate]);
 
-  const fetchUserEarnings = async () => {
+  const fetchUserEarnings = useCallback(async () => {
     setLoading(true);
     try {
       const token = localStorage.getItem('token');
